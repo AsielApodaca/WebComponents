@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Components</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <profile-card 
+            username="User 1" 
+            image="https://i.pinimg.com/736x/ef/aa/85/efaa85262c2979c0bce49d0dc643d49e.jpg">
+        </profile-card>
+        
+        <profile-card 
+            username="User 2" 
+            image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR936kxkL3CDGYOfTwzxYl8nAZ_KE3GzXk6GQ&s"
+            initial-following="true">
+        </profile-card>
+    </div>
+
+    <script src="profile-card.js"></script>
+    
+    <script>
+        // Escuchar eventos personalizados
+        document.addEventListener('follow-status-changed', (event) => {
+            const { username, isFollowing } = event.detail;
+            console.log(`Estado de seguimiento cambiado: ${username} - ${isFollowing ? 'Siguiendo' : 'No siguiendo'}`);
+        });
+    </script>
+</body>
+</html>
